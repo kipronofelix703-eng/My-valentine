@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#ff4d6d,#7a001f);
+  color:white;
+  font-family:'Playfair Display',serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+.card{
+  background:rgba(0,0,0,0.45);
+  padding:30px 25px;
+  border-radius:30px;
+  max-width:420px;
+  width:90%;
+  box-shadow:0 25px 50px rgba(0,0,0,0.5);
+  animation:fadeIn 1.8s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1;transform:scale(1)}
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  font-size:2.4rem;
+  animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.07)}
+  50%{transform:scale(1)}
+  75%{transform:scale(1.07)}
+  100%{transform:scale(1)}
+}
+
+#typeText{
+  font-size:1.1rem;
+  line-height:1.6;
+  margin-top:15px;
+  min-height:120px;
+}
+
+.frame{
+  margin:15px auto;
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  border:4px solid #ffccd5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:3rem;
+}
+
+h2{
+  margin-top:20px;
+  font-family:'Pacifico',cursive;
+}
+
+.buttons{
+  margin-top:25px;
+  position:relative;
+  height:120px;
+}
+
+button{
+  padding:12px 28px;
+  border:none;
+  border-radius:40px;
+  font-size:1.1rem;
+  font-family:'Pacifico',cursive;
+  cursor:pointer;
+  position:absolute;
+}
+
+#yesBtn{
+  background:#2ecc71;
+  color:white;
+  left:15%;
+  bottom:10px;
+}
+
+#noBtn{
+  background:#e63946;
+  color:white;
+  right:15%;
+  bottom:10px;
+}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatUp 4s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes floatUp{
+  to{transform:translateY(-120vh) rotate(360deg);opacity:0}
+}
+
+/* watermark */
+.watermark{
+  position:fixed;
+  bottom:8px;
+  left:10px;
+  font-size:.85rem;
+  font-weight:bold;
+  font-style:italic;
+  opacity:.6;
+}
+
+/* music button */
+#musicBtn{
+  margin-top:15px;
+  background:#ffb703;
+  color:black;
+  padding:8px 18px;
+  border-radius:30px;
+  font-family:'Pacifico',cursive;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>Hey princess 💖</h1>
+
+  <div class="frame">👑</div>
+
+  <div id="typeText"></div>
+
+  <h2>Will you be my Valentine? 🌹</h2>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">NO 😜</button>
+  </div>
+
+  <div id="musicBtn">Tap for music 🎶</div>
+</div>
+
+<div class="watermark">created by felloh</div>
+
+<audio id="music" loop>
+  <!-- OPTIONAL: add your mp3 file here -->
+  <!-- <source src="thinking-out-loud.mp3" type="audio/mpeg"> -->
+</audio>
+
+<script>
+const text = `From the moment you came into my life,
+everything changed.
+
+Your smile became my favorite view,
+your voice my favorite sound,
+and your love… my greatest blessing.
+
+Today, tomorrow, and forever —
+my heart chooses YOU 💕`;
+
+let i=0;
+const speed=40;
+const typeBox=document.getElementById("typeText");
+
+function typeWriter(){
+  if(i<text.length){
+    typeBox.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter,speed);
+  }
+}
+typeWriter();
+
+// NO button escape
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+function moveNo(){
+  noBtn.style.left=Math.random()*70+"%";
+  noBtn.style.top=Math.random()*70+"%";
+}
+
+// YES action
+const yesBtn=document.getElementById("yesBtn");
+const card=document.getElementById("card");
+
+yesBtn.addEventListener("click",()=>{
+  card.innerHTML=`
+    <h1>You said YES 😭💖</h1>
+    <p>I promise to love you,
+    respect you,
+    and choose you every single day.</p>
+    <p>You’re my Valentine — today and always 🌹</p>
+  `;
+  heartRain();
+});
+
+// hearts
+function heartRain(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },220);
+}
+
+// music
+const music=document.getElementById("music");
+document.getElementById("musicBtn").onclick=()=>{
+  music.play();
+  document.getElementById("musicBtn").innerText="Music playing 🎶";
+};
+</script>
+
+</body>
+</html>
